@@ -2,96 +2,50 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JobSutra: find job openings, rank them against your CV, track each one</title>
-<meta name="description" content="A local command line job tracker for content, video and marketing job seekers: scans public job boards, scores openings against your CV and tracks status. It never applies.">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JobSutra: job search and applications</title>
+<meta name="description" content="JobSutra takes your brief, finds jobs, tailors your CV, cover letter and portfolio to each role, queues applications for approval, reads replies and reports.">
+<meta name="theme-color" content="#12061f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="jobsutra">
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><a class="brand" href="#main">JobSutra</a>
-<nav aria-label="Page"><a href="#line">The line</a><a href="#limits">Limits</a><a href="#buy">Buy</a></nav></header>
+<header><div class="wrap"><a class="brand" href="index.html"><span class="wm ">Job<b>Sutra</b></span></a><nav aria-label="Main"><ul><li><a href="index.html#does">Features</a></li><li><a href="index.html#requirements">Before you buy</a></li><li><a href="index.html#pricing">Price</a></li><li><a href="index.html#faq">FAQ</a></li></ul></nav></div></header>
 <main id="main">
-<section class="hero">
-<h1>Find the openings. Rank them. Apply yourself.</h1>
-<p class="lead">JobSutra is for people looking for remote content, video and marketing work. It reads public job boards, scores each opening against your CV and remembers where every application stands. It never applies for you.</p>
-<p><a class="btn" href="#buy">Buy JobSutra</a> <a class="btn line" href="#line">Ride the line</a></p>
-</section>
-
-<section id="line" class="route" aria-labelledby="lineh">
-<h2 id="lineh">One job, six stops, no skipping</h2>
-<p>A job can only move to the next stop. Press any stop and see what the tracker answers for job #1.</p>
-<ol class="stops">
-<li><button type="button" data-s="found" aria-current="step">found</button><span>Scan or CSV import adds it.</span></li>
-<li><button type="button" data-s="drafted">drafted</button><span>You mark that your material is ready.</span></li>
-<li><button type="button" data-s="approved">approved</button><span>Your yes.</span></li>
-<li><button type="button" data-s="applied">applied</button><span>You applied, on the employer's page. Follow-up due in 7 days.</span></li>
-<li><button type="button" data-s="interview">interview</button><span>They replied.</span></li>
-<li><button type="button" data-s="offer">offer</button><span>End of the line.</span></li>
-</ol>
-<div class="board"><p id="reply" role="status">#1 found: Content Lead - Example Labs</p>
-<p class="ctl"><button type="button" id="drop">Drop this job</button><button type="button" id="reset">Start again</button></p></div>
-<p class="note">A copy of the tracker's move rules running in your browser, on a sample job.</p>
-</section>
-
-<section class="score" aria-labelledby="scoreh">
-<h2 id="scoreh">Where the score comes from</h2>
-<p>The score is the share of skill terms a posting asks for that your CV also has. Tick what is on a CV and watch it change for this sample posting.</p>
-<div class="grid">
-<blockquote>Content Lead, remote India. YouTube Shorts growth, SEO, Premiere Pro, Claude automation.</blockquote>
-<fieldset><legend>On the CV</legend>
-<label><input type="checkbox" value="content" checked> content</label>
-<label><input type="checkbox" value="youtube" checked> youtube</label>
-<label><input type="checkbox" value="shorts" checked> shorts</label>
-<label><input type="checkbox" value="growth" checked> growth</label>
-<label><input type="checkbox" value="seo"> seo</label>
-<label><input type="checkbox" value="premiere pro"> premiere pro</label>
-<label><input type="checkbox" value="claude"> claude</label>
-<label><input type="checkbox" value="automation"> automation</label>
-</fieldset>
-<div class="result" role="status"><output id="num">50</output><p id="miss">missing from CV: automation, claude, premiere pro, seo</p></div>
+<div class="hero"><div class="wrap split">
+<div>
+<p class="logo"><span class="wm big">Job<b>Sutra</b></span></p>
+<h1>A tailored application for every role. You give the yes.</h1>
+<p class="lead">JobSutra takes your brief, finds jobs, tailors your CV, cover letter and portfolio to each role, queues applications for approval, reads replies and reports.</p>
+<p class="actions"><button type="button" class="btn solid " data-buy="jobsutra" disabled>Checkout opens soon</button><a class="btn" href="#does">See every feature</a></p>
+<p class="fine">₹999 one time. Licence key by email after payment.</p>
 </div>
-<p class="note">The term list is a fixed set of content, video and marketing words inside the script. It is a word match, not a judgement of your experience or your chances.</p>
-</section>
-
-<section class="how">
-<h2>The commands</h2>
-<dl>
-<div><dt><code>jobsutra.py run</code></dt><dd>Scans public job APIs: Remotive, RemoteOK, Arbeitnow, Jobicy, and Greenhouse, Lever, Ashby or Workable boards you list. Keeps titles and places that match your <code>config.json</code>.</dd></div>
-<div><dt><code>jobsutra.py import jobs.csv</code></dt><dd>Adds openings you collected yourself.</dd></div>
-<div><dt><code>jobsutra.py show 1</code></dt><dd>Prints the link, the terms on your CV and the terms that are missing.</dd></div>
-<div><dt><code>jobsutra.py check-cv tailored.html</code></dt><dd>If you tailor your CV for a job, this compares it with the original. Only the summary text and the order of skills may differ. A new number in the summary fails.
-<pre>FAIL: skills changed: only their order may change
-FAIL: summary has numbers not in the CV: ['300']</pre></dd></div>
-<div><dt><code>jobsutra.py due</code></dt><dd>Lists applications whose follow-up date has arrived. <code>followed 1</code> sets the next one.</dd></div>
-<div><dt><code>jobsutra.py stats</code></dt><dd>Counts by status, and how many applications reached interview or offer.</dd></div>
-</dl>
-</section>
-
-<section class="who">
-<h2>Who it is for</h2>
-<p>Someone applying for many roles who wants one honest list on their own computer. You need Python 3 and a terminal, or Claude Code using the included plugin. No account. The CV it reads is an HTML file you point it to; a fictional sample is included.</p>
-</section>
-
-<section id="limits" class="limits">
-<h2>This train does not stop at</h2>
-<ul>
-<li><strong>Auto-apply.</strong> It submits no forms and sends no messages.</li>
-<li><strong>LinkedIn, Indeed, Glassdoor.</strong> They are not scraped.</li>
-<li><strong>Writing your application.</strong> This edition does not write CVs or cover letters for you.</li>
-<li><strong>Salary certainty.</strong> The salary floor uses an estimated currency figure you should set yourself. Posts with no stated pay are kept.</li>
-<li><strong>Job guarantees.</strong> None.</li>
-</ul>
-</section>
-
-<section id="buy" class="buy">
-<h2>Buy a ticket</h2>
-<p class="price">[PLACEHOLDER: price]</p>
-<p class="where">[PLACEHOLDER: buy link]</p>
-<p class="lic"><strong>Licence.</strong> Paid software, not open source. One purchase covers one person. Use and change it for yourself; do not resell or share it.</p>
-</section>
+<figure class="term"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>jobsutra help</span></div><pre tabindex="0" aria-label="jobsutra help"><code><span class="c">$ jobsutra day</span><span class="d">first time it asks your brief, then finds, tailors and reports</span><span class="c">$ jobsutra queue</span><span class="d">read what it prepared</span><span class="c">$ jobsutra ok 1</span><span class="d">your yes</span><span class="c">$ jobsutra fill 1</span><span class="d">fill an approved application in a browser; you confirm Submit</span><span class="c">$ jobsutra practice</span><span class="d">fill a pretend form on this computer to check the browser works</span><span class="c">$ jobsutra report</span><span class="d">responses, applications ready, next actions</span></code></pre><figcaption>Real commands, with descriptions from the program's help. Item numbers are examples.</figcaption></figure>
+</div></div>
+<section id="best"><div class="wrap"><h2>Why JobSutra</h2><div class="cards"><article class="card"><h3>A package per job, from your real work</h3><p>An ATS-friendly CV, cover letter and one-page portfolio for each role, built from your CV and your own work notes.</p></article><article class="card"><h3>It tells you why not to apply</h3><p>Pay below your floor, too many years asked, exclusivity clauses and weak fits are flagged, with your evidence against each requirement.</p></article><article class="card"><h3>Forms filled, submit is yours</h3><p>It fills an approved application in a browser, attaches the CV and asks before Submit. It stops at sign-in, OTP and CAPTCHA pages.</p></article></div></div></section>
+<section id="how" class="band"><div class="wrap"><h2>How it works</h2><ol class="steps"><li><h3>Give your brief</h3><p>Run setup with your CV and say the roles, places and lowest pay.</p></li><li><h3>Read and approve</h3><p>Each job gets its own folder of files. Say ok to the ones you want.</p></li><li><h3>Apply and follow</h3><p>Fill the form with it, then let it sort replies and report.</p></li></ol><ol class="flow" aria-label="The flow, in order"><li class="">Your brief</li><li class="">Search</li><li class="">Filter</li><li class="">Tailor</li><li class="yes">Your yes</li><li class="">Fill the form</li><li class="">Replies and report</li></ol></div></section>
+<section id="does"><div class="wrap"><h2>Everything it does</h2><div class="groups"><section class="group"><h3>Find</h3><ul class="ticks"><li>Job board search and company career boards (public job APIs)</li><li>Watch chosen companies; import your own job list</li><li>Filters for pay floor, place, kind of work and old or closed posts</li><li>Pay seen in collected postings, and public facts about the company</li></ul></section><section class="group"><h3>Tailor</h3><ul class="ticks"><li>CV tuned to each posting, plain ATS-friendly layout, PDF</li><li>Cover letter and one-page portfolio</li><li>Checks for unknown numbers, date problems and lost lines</li><li>Earlier versions kept</li><li>Works without AI (--no-ai); AI drafts use your own plan</li></ul></section><section class="group"><h3>Apply</h3><ul class="ticks"><li>One queue: read, then ok, drop or ok all</li><li>Form facts drafted from your CV for you to edit</li><li>Fills the form, attaches the CV, asks before Submit</li><li>Questions it cannot answer come back to you</li><li>Practice mode: it fills a pretend form on your computer</li><li>Remembers what you already applied to</li></ul></section><section class="group"><h3>Follow up</h3><ul class="ticks"><li>Reads job mail your assistant saved and sorts replies</li><li>Follow-up and referral request drafts, sent only on your yes</li><li>Finds people you know from your own LinkedIn export</li><li>Interview invites become calendar entries that wait for your yes</li></ul></section><section class="group"><h3>Interview and track</h3><ul class="ticks"><li>Practice questions for each role</li><li>Interview pack and short slide deck made only from that job's files</li><li>Record assessments, offers and results</li><li>Dashboard and report: responses, what is ready, next actions</li><li>Daily run you schedule and turn on yourself</li></ul></section><section class="group"><h3>Full auto (opt-in, off by default)</h3><ul class="ticks"><li>One-command setup from your CV, then autopilot runs a day</li><li>Unattended filling types your details only into a fixed list of known hiring systems</li><li>Stops at sign-in, CAPTCHA, unknown answers and declarations</li></ul></section></div></div></section>
+<section id="requirements" class="band"><div class="wrap two">
+<div class="box"><h2>What you need</h2><ul class="ticks"><li>Mac only</li><li>Rust, Python 3.10 or newer, Google Chrome and pdftotext</li><li>Internet</li><li>Optional: Claude Code with your own Claude plan for better letters, interview practice, Gmail and Calendar</li><li>You sign in to job sites yourself</li></ul></div>
+<div class="box not"><h2>What it does not do</h2><ul class="crosses"><li>Form filling was tested on a local practice site only, not on real job sites; watch it</li><li>It does not promise interviews, offers or income</li><li>Job boards' terms may forbid automated searching; your account could be limited</li><li>Matching and eligibility warnings are keyword rules; read each posting yourself</li><li>AI drafts can be wrong; check every line</li></ul></div>
+</div></section>
+<section id="pricing"><div class="wrap price-wrap"><div class="price-card">
+<p class="logo"><span class="wm ">Job<b>Sutra</b></span></p>
+<p class="price">₹999<span>one time</span></p>
+<ul class="ticks"><li>The full product as a zip file</li><li>One person, one purchase</li><li>Licence key by email after payment</li></ul>
+<p class="actions"><button type="button" class="btn solid wide" data-buy="jobsutra" disabled>Checkout opens soon</button></p>
+<p class="fine">AI subscriptions, domains and other services are not included. <a href="terms.html">Terms</a> and <a href="refund.html">refunds</a> are drafts.</p>
+</div>
+<div class="keybox"><h2>Your licence key</h2><p>Your licence key arrives by email after payment. Activate once, in the JobSutra folder:<code>python3 adapters/licence.py activate YOUR-KEY</code>One purchase covers one person.</p></div></div></section>
+<section id="faq" class="band"><div class="wrap narrow"><h2>Questions</h2><details><summary>Will it apply without asking?</summary><p>No. It applies only after your yes, unless you turn auto on yourself.</p></details><details><summary>Does it work on real job sites?</summary><p>Searching uses job boards and public career APIs. Form filling has only been tested on a local practice site, so treat real sites as untried.</p></details><details><summary>Do I need an AI subscription?</summary><p>Not for searching, tailoring, queuing and filling. Claude Code is optional and costs what your plan costs.</p></details><details><summary>Does it run on Windows?</summary><p>No. JobSutra is Mac only.</p></details><details><summary>What if a form stops?</summary><p>Sign in or solve the CAPTCHA in the window, or apply yourself and record it.</p></details></div></section>
 </main>
-<footer><p>A SUTRA INTELLIGENCE product · Created by Rishav Mishra</p></footer>
-<script src="app.js"></script>
+<footer><div class="wrap">
+<ul><li><a href="terms.html">Terms (draft)</a></li><li><a href="privacy.html">Privacy (draft)</a></li><li><a href="refund.html">Refunds (draft)</a></li></ul>
+<p data-support>A support contact has not been listed yet.</p>
+<p>Sutra Intelligence, created by Rishav Mishra.</p>
+</div></footer>
+<script src="config.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
