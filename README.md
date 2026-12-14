@@ -1,22 +1,31 @@
 # JobSutra
 
-**Find public job openings, score each against your CV, and track follow-ups.**
+**Find jobs, tailor your CV for each, and apply when you say yes.**
 
-A plugin for Claude Code. You need your own Claude Code account and Python 3.
+[Product page](https://rishavm713-create.github.io/jobsutra/)
 
-## What it does
+## Features
 
-- Collects openings from public job boards (LinkedIn, Indeed and Glassdoor are not read).
-- Scores each against your CV (.docx, .html, .txt or .md; not PDF).
-- Checks keyword coverage (a heuristic, not any employer's system).
-- Tracks status, reply rates and follow-ups.
+- One-time setup from your CV
+- Daily job search and fit scoring, with warnings on exclusivity and hours
+- A tailored CV and cover letter for each role
+- Fills application forms in a real browser and asks before submitting
+- Full auto is opt-in; it stops at sign-in, CAPTCHA, declarations and salary questions
+- Interview pack and slides when an interview is booked
+- Tracking, follow-ups and a local dashboard
 
-Nothing is applied for, submitted or sent.
+## You need
 
-## How to get it
+A Mac, Python 3 and Rust. An AI app is optional. Form filling is tested on a practice site only; job sites differ and may block automated browsers, and their terms may forbid automation.
 
-Paid software, not open source. After payment you receive the plugin and a licence key by email. Price and checkout link: not yet published.
+## Price
 
-This repository holds the description and website only, not the product.
+**₹999, one time.** Checkout is not open yet.
 
-A SUTRA INTELLIGENCE product · Created by Rishav Mishra
+After payment you receive the download and your own licence key by email. The program runs only with that key.
+
+## Licence
+
+Paid software, not open source. This repository holds the description and website only, not the product.
+
+A Sutra Intelligence product, created by Rishav Mishra.
