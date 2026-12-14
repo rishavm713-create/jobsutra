@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobSutra: find job openings, rank them against your CV, track each one</title>
+<meta name="description" content="A local command line job tracker for content, video and marketing job seekers: scans public job boards, scores openings against your CV and tracks status. It never applies.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="#main">JobSutra</a>
+<nav aria-label="Page"><a href="#line">The line</a><a href="#limits">Limits</a><a href="#buy">Buy</a></nav></header>
+<main id="main">
+<section class="hero">
+<h1>Find the openings. Rank them. Apply yourself.</h1>
+<p class="lead">JobSutra is for people looking for remote content, video and marketing work. It reads public job boards, scores each opening against your CV and remembers where every application stands. It never applies for you.</p>
+<p><a class="btn" href="#buy">Buy JobSutra</a> <a class="btn line" href="#line">Ride the line</a></p>
+</section>
+
+<section id="line" class="route" aria-labelledby="lineh">
+<h2 id="lineh">One job, six stops, no skipping</h2>
+<p>A job can only move to the next stop. Press any stop and see what the tracker answers for job #1.</p>
+<ol class="stops">
+<li><button type="button" data-s="found" aria-current="step">found</button><span>Scan or CSV import adds it.</span></li>
+<li><button type="button" data-s="drafted">drafted</button><span>You mark that your material is ready.</span></li>
+<li><button type="button" data-s="approved">approved</button><span>Your yes.</span></li>
+<li><button type="button" data-s="applied">applied</button><span>You applied, on the employer's page. Follow-up due in 7 days.</span></li>
+<li><button type="button" data-s="interview">interview</button><span>They replied.</span></li>
+<li><button type="button" data-s="offer">offer</button><span>End of the line.</span></li>
+</ol>
+<div class="board"><p id="reply" role="status">#1 found: Content Lead - Example Labs</p>
+<p class="ctl"><button type="button" id="drop">Drop this job</button><button type="button" id="reset">Start again</button></p></div>
+<p class="note">A copy of the tracker's move rules running in your browser, on a sample job.</p>
+</section>
+
+<section class="score" aria-labelledby="scoreh">
+<h2 id="scoreh">Where the score comes from</h2>
+<p>The score is the share of skill terms a posting asks for that your CV also has. Tick what is on a CV and watch it change for this sample posting.</p>
+<div class="grid">
+<blockquote>Content Lead, remote India. YouTube Shorts growth, SEO, Premiere Pro, Claude automation.</blockquote>
+<fieldset><legend>On the CV</legend>
+<label><input type="checkbox" value="content" checked> content</label>
+<label><input type="checkbox" value="youtube" checked> youtube</label>
+<label><input type="checkbox" value="shorts" checked> shorts</label>
+<label><input type="checkbox" value="growth" checked> growth</label>
+<label><input type="checkbox" value="seo"> seo</label>
+<label><input type="checkbox" value="premiere pro"> premiere pro</label>
+<label><input type="checkbox" value="claude"> claude</label>
+<label><input type="checkbox" value="automation"> automation</label>
+</fieldset>
+<div class="result" role="status"><output id="num">50</output><p id="miss">missing from CV: automation, claude, premiere pro, seo</p></div>
+</div>
+<p class="note">The term list is a fixed set of content, video and marketing words inside the script. It is a word match, not a judgement of your experience or your chances.</p>
+</section>
+
+<section class="how">
+<h2>The commands</h2>
+<dl>
+<div><dt><code>jobsutra.py run</code></dt><dd>Scans public job APIs: Remotive, RemoteOK, Arbeitnow, Jobicy, and Greenhouse, Lever, Ashby or Workable boards you list. Keeps titles and places that match your <code>config.json</code>.</dd></div>
+<div><dt><code>jobsutra.py import jobs.csv</code></dt><dd>Adds openings you collected yourself.</dd></div>
+<div><dt><code>jobsutra.py show 1</code></dt><dd>Prints the link, the terms on your CV and the terms that are missing.</dd></div>
+<div><dt><code>jobsutra.py check-cv tailored.html</code></dt><dd>If you tailor your CV for a job, this compares it with the original. Only the summary text and the order of skills may differ. A new number in the summary fails.
+<pre>FAIL: skills changed: only their order may change
+FAIL: summary has numbers not in the CV: ['300']</pre></dd></div>
+<div><dt><code>jobsutra.py due</code></dt><dd>Lists applications whose follow-up date has arrived. <code>followed 1</code> sets the next one.</dd></div>
+<div><dt><code>jobsutra.py stats</code></dt><dd>Counts by status, and how many applications reached interview or offer.</dd></div>
+</dl>
+</section>
+
+<section class="who">
+<h2>Who it is for</h2>
+<p>Someone applying for many roles who wants one honest list on their own computer. You need Python 3 and a terminal, or Claude Code using the included plugin. No account. The CV it reads is an HTML file you point it to; a fictional sample is included.</p>
+</section>
+
+<section id="limits" class="limits">
+<h2>This train does not stop at</h2>
+<ul>
+<li><strong>Auto-apply.</strong> It submits no forms and sends no messages.</li>
+<li><strong>LinkedIn, Indeed, Glassdoor.</strong> They are not scraped.</li>
+<li><strong>Writing your application.</strong> This edition does not write CVs or cover letters for you.</li>
+<li><strong>Salary certainty.</strong> The salary floor uses an estimated currency figure you should set yourself. Posts with no stated pay are kept.</li>
+<li><strong>Job guarantees.</strong> None.</li>
+</ul>
+</section>
+
+<section id="buy" class="buy">
+<h2>Buy a ticket</h2>
+<p class="price">[PLACEHOLDER: price]</p>
+<p class="where">[PLACEHOLDER: buy link]</p>
+<p class="lic"><strong>Licence.</strong> Paid software, not open source. One purchase covers one person. Use and change it for yourself; do not resell or share it.</p>
+</section>
+</main>
+<footer><p>A SUTRA INTELLIGENCE product · Created by Rishav Mishra</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
