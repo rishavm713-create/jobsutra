@@ -131,3 +131,8 @@ html:not(.js) .win { position: static; height: auto; } html:not(.js) .panes { di
 /* entrances: rise 24px and fade, once */
 .js .rise { opacity: 0; transform: translateY(24px); transition: opacity 800ms var(--ease), transform 800ms var(--ease); } .js .rise.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } .js .rise { opacity: 1; transform: none; } .js .stage { --p: 1; } .pains li span { background-size: 100% 4px; } }
+
+/* real 3D pile: the CSS pile is the fallback */
+.stage.gl .deck { display: none; } .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.vid { margin: 48px auto 0; max-width: 960px; } .vid video { width: 100%; display: block; border-radius: 16px; border: 1px solid var(--line); background: var(--s1); aspect-ratio: 16 / 9; } .vid figcaption { color: var(--mute); font-size: 14px; margin-top: 16px; }
